@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="قدم‌یار"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#1f9d6b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<meta name="description" content="قدم‌شمار و سلامت‌یار فارسی">
+<title>قدم‌یار V1.4</title>
+<style>
+:root{--bg:#f3f7f4;--card:#fff;--ink:#16302b;--mut:#6a8179;--g:#1f9d6b;--g2:#d9f2e6;--w:#2b7fd1;--w2:#dcebfa;--o:#e8833a;--line:#dfe8e3;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1a17;--card:#17262201;--card:#182622;--ink:#e6f2ed;--mut:#8aa59b;--g:#3cc88f;--g2:#1d3a30;--w:#5aa7ee;--w2:#1b2f45;--o:#f09a57;--line:#243832;color-scheme:dark}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:Vazirmatn,Tahoma,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 0 calc(76px + env(safe-area-inset-bottom));min-height:100vh}
+.wrap{max-width:520px;margin:0 auto;padding:14px}
+h1{font-size:19px;margin:4px 0 2px}.sub{color:var(--mut);font-size:13px;margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px}
+.ring{position:relative;width:230px;height:230px;margin:0 auto}
+.ring svg{transform:rotate(-90deg)}
+.ring .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.big{font-size:46px;font-weight:800;line-height:1}.lbl{color:var(--mut);font-size:13px;margin-top:4px}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.stat{text-align:center;padding:10px 4px;border-radius:14px;background:var(--g2)}
+.stat b{display:block;font-size:18px}.stat span{font-size:12px;color:var(--mut)}
+button{font:inherit;border:0;border-radius:14px;padding:12px;background:var(--g);color:#fff;font-weight:700;cursor:pointer}
+button.s{background:var(--g2);color:var(--ink)}button.w{background:var(--w)}button.d{background:var(--w2);color:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--w);outline-offset:2px}
+input,select{font:inherit;font-size:16px;width:100%;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+label{display:block;font-size:13px;color:var(--mut);margin:8px 0 4px}
+.tabs{position:fixed;bottom:0;inset-inline:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom)}
+.tabs button{flex:1;background:none;color:var(--mut);border-radius:0;padding:12px 4px;font-size:13px}
+.tabs button.on{color:var(--g);box-shadow:inset 0 3px 0 var(--g)}
+.pg{display:none}.pg.on{display:block}
+.bars{display:flex;align-items:flex-end;gap:8px;height:150px;margin-top:10px}
+.bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:11px;color:var(--mut)}
+.bar i{display:block;width:100%;background:var(--g);border-radius:8px 8px 0 0;min-height:3px}
+.bar.t i{background:var(--o)}
+.note{font-size:12px;color:var(--mut);line-height:1.8}
+.hdr{display:flex;justify-content:space-between;align-items:center}
+.pill{background:var(--g2);padding:4px 10px;border-radius:99px;font-size:12px}
+.cups{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.cup{width:34px;height:42px;border-radius:6px 6px 12px 12px;border:2px solid var(--w);background:transparent}
+.cup.f{background:var(--w)}
+.dim{position:fixed;inset:0;background:#000;z-index:99;display:none;color:#2a2a2a;align-items:center;justify-content:center;font-size:13px;text-align:center;padding:30px}.dim.on{display:flex}
+.mbars{display:flex;align-items:flex-end;gap:2px;height:120px;margin-top:10px}.mbars i{flex:1;background:var(--g);border-radius:3px 3px 0 0}.mbars i.h{background:var(--o)}
+.prog{height:12px;background:var(--g2);border-radius:99px;overflow:hidden;margin:8px 0}.prog i{display:block;height:100%;background:var(--o);width:0;transition:width .4s}
+.toast{position:fixed;bottom:84px;inset-inline:0;margin:auto;width:max-content;max-width:90%;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="hdr"><div><h1>قدم‌یار</h1><div class="sub" id="date"></div></div><span class="pill">نسخه 1.4</span></div>
+
+<section class="pg on" id="p0">
+ <div class="card">
+  <div class="ring"><svg width="230" height="230" viewBox="0 0 230 230"><circle cx="115" cy="115" r="100" fill="none" stroke="var(--g2)" stroke-width="18"/><circle id="arc" cx="115" cy="115" r="100" fill="none" stroke="var(--g)" stroke-width="18" stroke-linecap="round" stroke-dasharray="628.3" stroke-dashoffset="628.3" style="transition:stroke-dashoffset .4s"/></svg>
+   <div class="c"><div class="big" id="steps">۰</div><div class="lbl" id="goalTxt"></div></div></div>
+  <div class="row" style="margin-top:14px">
+   <div class="stat"><b id="dist">۰</b><span>کیلومتر</span></div>
+   <div class="stat"><b id="kcal">۰</b><span>کالری</span></div>
+   <div class="stat"><b id="mins">۰</b><span>دقیقه راه‌رفتن</span></div>
+  </div>
+ </div>
+ <div class="row" style="margin-bottom:12px">
+  <button id="startBtn">شروع شمارش</button>
+  <button class="s" id="addBtn">افزودن دستی</button>
+ </div>
+ <button style="width:100%;margin-bottom:12px" class="s" id="hlth">ثبت مجموع قدم‌های امروز از برنامهٔ Health</button>
+ <button style="width:100%;margin-bottom:12px" class="w" id="pocket">حالت جیبی: صفحه سیاه، شمارش ادامه دارد</button>
+ <div class="card note" id="status">برای شمارش خودکار، گوشی را در جیب یا دست بگیرید و «شروع شمارش» را بزنید. صفحه باید باز بماند؛ مرورگرها اجازهٔ شمارش در پس‌زمینه را نمی‌دهند. اگر سنسور در دسترس نیست، با «افزودن دستی» قدم‌ها را ثبت کنید.</div>
+ <div class="card"><div class="hdr"><b>پیام امروز</b><span class="pill" id="streak"></span></div><div class="note" id="tip" style="margin-top:6px"></div></div>
+</section>
+
+<section class="pg" id="p1">
+ <div class="card"><b>۷ روز اخیر</b><div class="bars" id="bars"></div></div>
+ <div class="row"><div class="card stat" style="background:var(--card)"><b id="avg">۰</b><span>میانگین روزانه</span></div><div class="card stat" style="background:var(--card)"><b id="best">۰</b><span>بهترین روز</span></div></div>
+ <div class="card"><div class="hdr"><b>۳۰ روز اخیر</b><span class="pill" id="mtot"></span></div><div class="mbars" id="mbars"></div><div class="note" id="mnote" style="margin-top:6px"></div></div>
+ <div class="card"><b>هدف هفتگی</b><div class="prog"><i id="wk"></i></div><div class="note" id="wkTxt"></div></div>
+ <div class="card"><b>روند وزن</b><svg id="wsvg" viewBox="0 0 300 80" style="width:100%;height:80px;margin-top:8px"></svg><div class="note" id="wnote"></div>
+  <div class="row" style="margin-top:8px"><input type="number" id="wv" placeholder="وزن امروز (کیلوگرم)" step="0.1"><button id="wlog">ثبت وزن</button></div></div>
+ <div class="card"><b>خواب دیشب</b>
+  <label>ساعت خواب (۰ تا ۱۴)</label><input type="number" id="sleep" min="0" max="14" step="0.5">
+  <div class="note" id="sleepTxt" style="margin-top:6px"></div></div>
+</section>
+
+<section class="pg" id="p2">
+ <div class="card"><div class="hdr"><b>آب امروز</b><span class="pill" id="waterTxt"></span></div>
+  <div class="cups" id="cups"></div>
+  <div class="row"><button class="w" id="wAdd">+ یک لیوان</button><button class="d" id="wSub">− کم کردن</button></div>
+  <div class="note" style="margin-top:8px">هر لیوان ۲۵۰ میلی‌لیتر. هدف روزانه به وزن شما بستگی دارد (حدود ۳۰ میلی‌لیتر برای هر کیلوگرم).</div></div>
+</section>
+
+<section class="pg" id="p3">
+ <div class="card"><b>مشخصات شما</b>
+  <div class="row"><div><label>قد (سانتی‌متر)</label><input type="number" id="h" min="100" max="230"></div><div><label>وزن (کیلوگرم)</label><input type="number" id="wt" min="30" max="250"></div></div>
+  <div class="row"><div><label>هدف قدم روزانه</label><input type="number" id="goal" min="1000" max="50000" step="500"></div><div><label>حساسیت شمارش</label><select id="sens"><option value="1.6">زیاد</option><option value="2.2">متوسط</option><option value="3">کم</option></select></div></div>
+  <div class="row"><div><label>هدف قدم هفتگی</label><input type="number" id="wg" min="5000" max="300000" step="1000"></div><div><label>یادآور آب</label><select id="rem"><option value="0">خاموش</option><option value="1">هر ۱ ساعت</option><option value="2">هر ۲ ساعت</option><option value="3">هر ۳ ساعت</option></select></div></div>
+  <button style="width:100%;margin-top:12px" id="save">ذخیره تنظیمات</button>
+  <div class="note" id="bmi" style="margin-top:10px"></div></div>
+ <div class="card"><b>داده‌ها</b><div class="row" style="margin-top:8px"><button class="s" id="exp">دریافت نسخهٔ پشتیبان</button><button class="d" id="rst">پاک کردن امروز</button></div></div>
+ <div class="card note"><b>وضعیت آفلاین:</b> <span id="offl"></span></div>
+ <div class="card note">قدم‌یار نسخه 1.4 · همهٔ اطلاعات فقط روی همین دستگاه ذخیره می‌شود. این برنامه جایگزین مشاورهٔ پزشکی نیست.</div>
+</section>
+</div>
+
+<div class="tabs" role="tablist">
+ <button class="on" data-p="0">امروز</button><button data-p="1">آمار</button><button data-p="2">آب</button><button data-p="3">تنظیمات</button>
+</div>
+<div class="dim" id="dim">حالت جیبی فعال است و شمارش ادامه دارد. برای خروج، صفحه را دو بار سریع لمس کنید.</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+var K='qadamyar_v1',D;
+function load(){try{D=JSON.parse(localStorage.getItem(K))}catch(e){}
+ if(!D||!D.d)D={p:{h:170,w:70,goal:8000,sens:2.2},d:{}}
+ D.wl=D.wl||{}}
+function save(){try{localStorage.setItem(K,JSON.stringify(D))}catch(e){}}
+load();
+var $=function(i){return document.getElementById(i)};
+var fa=function(n,f){return Number(n).toLocaleString('fa-IR',{maximumFractionDigits:f||0})};
+function key(dt){dt=dt||new Date();return dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0')}
+function day(k){k=k||key();return D.d[k]||(D.d[k]={s:0,w:0,sl:0,ms:0})}
+function toast(t){var e=$('toast');e.textContent=t;e.classList.add('on');setTimeout(function(){e.classList.remove('on')},2200)}
+$('date').textContent=new Date().toLocaleDateString('fa-IR',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+
+function stride(){return D.p.h*0.415/100}
+function render(){
+ var d=day(),p=D.p,km=d.s*stride()/1000,pct=Math.min(1,d.s/p.goal);
+ $('steps').textContent=fa(d.s);
+ $('goalTxt').textContent='از '+fa(p.goal)+' قدم · '+fa(Math.round(pct*100))+'٪';
+ $('arc').style.strokeDashoffset=628.3*(1-pct);
+ $('dist').textContent=fa(km,2);
+ $('kcal').textContent=fa(Math.round(0.57*p.w*km));
+ $('mins').textContent=fa(Math.round(d.s/100));
+ var tip=pct>=1?'هدف امروز را کامل کردید. آفرین!':pct>=.5?'بیش از نیمی از راه را رفته‌اید؛ یک پیاده‌روی کوتاه دیگر کافی است.':d.s>0?'شروع خوبی بود. با ۱۰ دقیقه راه رفتن حدود ۱۰۰۰ قدم اضافه می‌شود.':'امروز هنوز قدمی ثبت نشده. یک پیاده‌روی کوتاه را شروع کنید.';
+ $('tip').textContent=tip;
+ var st=0,t=new Date();for(var i=0;i<400;i++){var k=key(new Date(t.getFullYear(),t.getMonth(),t.getDate()-i));var x=D.d[k];if(x&&x.s>=p.goal)st++;else if(i>0)break;else if(i===0)continue}
+ $('streak').textContent=st?fa(st)+' روز پیاپی':'بدون سابقهٔ پیاپی';
+ renderStats();renderExtra();renderWater();
+ $('h').value=p.h;$('wt').value=p.w;$('goal').value=p.goal;$('sens').value=String(p.sens);
+ var bm=p.w/Math.pow(p.h/100,2),c=bm<18.5?'کم‌وزن':bm<25?'نرمال':bm<30?'اضافه‌وزن':'چاقی';
+ $('bmi').textContent='شاخص توده بدنی: '+fa(bm,1)+' ('+c+')';
+ $('sleep').value=d.sl||'';sleepTxt();
+}
+function renderStats(){
+ var b=$('bars');b.innerHTML='';var t=new Date(),vals=[],mx=D.p.goal;
+ for(var i=6;i>=0;i--){var dt=new Date(t.getFullYear(),t.getMonth(),t.getDate()-i);var x=D.d[key(dt)];var s=x?x.s:0;vals.push(s);mx=Math.max(mx,s);
+  var e=document.createElement('div');e.className='bar'+(i===0?' t':'');
+  e.innerHTML='<span>'+fa(s)+'</span><i style="height:'+Math.round(s/mx*100)+'px"></i><span>'+dt.toLocaleDateString('fa-IR',{weekday:'short'})+'</span>';b.appendChild(e)}
+ $('avg').textContent=fa(Math.round(vals.reduce(function(a,c){return a+c},0)/7));
+ var all=0;for(var k in D.d)all=Math.max(all,D.d[k].s);$('best').textContent=fa(all);
+}
+function sleepTxt(){var v=parseFloat($('sleep').value);$('sleepTxt').textContent=!v?'ساعت خواب خود را وارد کنید.':v<6?'کمتر از حد توصیه‌شده است (۷ تا ۹ ساعت برای بزرگسالان).':v<=9?'در محدودهٔ مناسب است.':'بیشتر از معمول است.'}
+$('sleep').oninput=function(){day().sl=parseFloat(this.value)||0;save();sleepTxt()};
+function wGoal(){return Math.max(6,Math.round(D.p.w*30/250))}
+function renderWater(){
+ var n=day().w,g=wGoal(),c=$('cups');c.innerHTML='';
+ for(var i=0;i<Math.max(g,n);i++){var e=document.createElement('div');e.className='cup'+(i<n?' f':'');c.appendChild(e)}
+ $('waterTxt').textContent=fa(n)+' از '+fa(g)+' لیوان';
+}
+$('wAdd').onclick=function(){day().w++;save();renderWater()};
+$('wSub').onclick=function(){var d=day();if(d.w>0)d.w--;save();renderWater()};
+
+function add(n){var d=day();d.s=Math.max(0,d.s+n);save();render()}
+$('addBtn').onclick=function(){var v=prompt('تعداد قدم برای افزودن (برای کم کردن عدد منفی بنویسید):','500');
+ if(v===null)return;v=parseInt(String(v).replace(/[۰-۹]/g,function(c){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(c)}).replace(/[٠-٩]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'.indexOf(c)}),10);
+ if(isNaN(v))return toast('عدد معتبر وارد کنید.');add(v)};
+
+// step detection
+var on=false,sm=9.8,base=9.8,last=0,pend=0,wake=null;
+function motion(e){
+ var a=e.accelerationIncludingGravity;if(!a||a.x==null)return;
+ var m=Math.sqrt(a.x*a.x+a.y*a.y+a.z*a.z);
+ sm=sm*.7+m*.3;base=base*.98+m*.02;
+ var now=Date.now(),thr=D.p.sens*0.55;
+ if(sm-base>thr&&now-last>320){
+  pend=(now-last<1500)?pend+1:1;last=now;
+  if(pend===4)add(4);else if(pend>4)add(1);
+ }
+}
+async function start(){
+ if(location.protocol==='file:'&&/iPhone|iPad/.test(navigator.userAgent)){$('status').textContent='سافاری اجازهٔ سنسور حرکت را به فایل محلی نمی‌دهد. فایل را روی یک آدرس https قرار دهید و از آنجا باز کنید، یا از «ثبت از Health» استفاده کنید.';toast('سنسور در فایل محلی کار نمی‌کند.');return}
+ if(!('DeviceMotionEvent'in window)){$('status').textContent='سنسور حرکت در این دستگاه یا مرورگر پشتیبانی نمی‌شود. از «افزودن دستی» استفاده کنید.';return}
+ try{if(typeof DeviceMotionEvent.requestPermission==='function'){var r=await DeviceMotionEvent.requestPermission();if(r!=='granted'){toast('دسترسی به سنسور حرکت داده نشد.');return}}}catch(e){toast('دسترسی به سنسور ممکن نشد.');return}
+ window.addEventListener('devicemotion',motion);on=true;pend=0;last=0;
+ try{if(navigator.wakeLock)wake=await navigator.wakeLock.request('screen')}catch(e){}
+ $('startBtn').textContent='توقف شمارش';$('startBtn').className='d';
+ $('status').textContent='شمارش فعال است. صفحه را باز نگه دارید و گوشی را در جیب یا دست بگیرید. اگر شمارش کم یا زیاد بود، حساسیت را در تنظیمات تغییر دهید.';
+}
+function stop(){window.removeEventListener('devicemotion',motion);on=false;if(wake){try{wake.release()}catch(e){}wake=null}
+ $('startBtn').textContent='شروع شمارش';$('startBtn').className='';$('status').textContent='شمارش متوقف شد.'}
+$('startBtn').onclick=function(){on?stop():start()};
+document.addEventListener('visibilitychange',function(){if(on&&!document.hidden&&navigator.wakeLock){navigator.wakeLock.request('screen').then(function(w){wake=w}).catch(function(){})}});
+
+$('save').onclick=function(){var p=D.p,h=+$('h').value,w=+$('wt').value,g=+$('goal').value;
+ if(!(h>=100&&h<=230&&w>=30&&w<=250&&g>=1000))return toast('مقادیر واردشده معتبر نیست.');
+ p.h=h;p.w=w;p.goal=g;p.wg=+$('wg').value||g*6;p.rem=+$('rem').value;D.lr=Date.now();try{if(p.rem&&window.Notification&&Notification.permission==='default')Notification.requestPermission()}catch(e){}p.sens=parseFloat($('sens').value);save();render();toast('تنظیمات ذخیره شد.')};
+$('rst').onclick=function(){if(confirm('اطلاعات امروز پاک شود؟')){D.d[key()]={s:0,w:0,sl:0,ms:0};save();render()}};
+$('exp').onclick=function(){var b=new Blob([JSON.stringify(D,null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='qadamyar_backup_'+key()+'.json';a.click()};
+
+function weekSum(){var t=new Date(),dw=(t.getDay()+1)%7,s=0;for(var i=0;i<=dw;i++){var x=D.d[key(new Date(t.getFullYear(),t.getMonth(),t.getDate()-i))];if(x)s+=x.s}return s}
+function renderExtra(){
+ var m=$('mbars'),t=new Date(),v=[],tot=0,act=0,mx=D.p.goal,hit=0;m.innerHTML='';
+ for(var i=29;i>=0;i--){var x=D.d[key(new Date(t.getFullYear(),t.getMonth(),t.getDate()-i))],s=x?x.s:0;v.push(s);mx=Math.max(mx,s);tot+=s;if(s)act++;if(s>=D.p.goal)hit++}
+ v.forEach(function(s){var e=document.createElement('i');e.style.height=Math.max(2,Math.round(s/mx*118))+'px';if(s>=D.p.goal)e.className='h';m.appendChild(e)});
+ $('mtot').textContent='مجموع '+fa(tot)+' قدم';
+ $('mnote').textContent='ستون نارنجی یعنی رسیدن به هدف روزانه: '+fa(hit)+' روز از ۳۰ روز. میانگین روزهای فعال: '+fa(act?Math.round(tot/act):0);
+ var wg=D.p.wg||D.p.goal*6,ws=weekSum();$('wk').style.width=Math.min(100,ws/wg*100)+'%';
+ $('wkTxt').textContent=fa(ws)+' از '+fa(wg)+' قدم در این هفته (از شنبه)';
+ $('wg').value=D.p.wg||'';$('rem').value=D.p.rem||0;
+ var ks=Object.keys(D.wl).sort().slice(-30),sv=$('wsvg');
+ if(ks.length<2){sv.innerHTML='';$('wnote').textContent=ks.length?'آخرین وزن: '+fa(D.wl[ks[0]],1)+' کیلوگرم. برای دیدن نمودار، وزن چند روز را ثبت کنید.':'هنوز وزنی ثبت نشده است.'}
+ else{var vs=ks.map(function(k){return D.wl[k]}),lo=Math.min.apply(0,vs),hi=Math.max.apply(0,vs),sp=(hi-lo)||1;
+  var pts=vs.map(function(y,i){return (8+i*284/(vs.length-1)).toFixed(1)+','+(72-(y-lo)/sp*64).toFixed(1)}).join(' ');
+  sv.innerHTML='<polyline fill="none" stroke="var(--w)" stroke-width="2.5" stroke-linejoin="round" points="'+pts+'"/>';
+  var d=vs[vs.length-1]-vs[0];$('wnote').textContent='از '+fa(lo,1)+' تا '+fa(hi,1)+' کیلوگرم · تغییر: '+(d>0?'+':'')+fa(d,1)}
+}
+$('wlog').onclick=function(){var v=parseFloat($('wv').value);if(!(v>=30&&v<=250))return toast('وزن معتبر وارد کنید.');D.wl[key()]=v;D.p.w=v;$('wv').value='';save();render();toast('وزن ثبت شد.')};
+$('pocket').onclick=async function(){if(!on)await start();if(!on)return;$('dim').classList.add('on')};
+var lt=0;$('dim').onclick=function(){var n=Date.now();if(n-lt<600)this.classList.remove('on');lt=n};
+setInterval(function(){var r=D.p.rem;if(!r)return;var n=Date.now();if(n-(D.lr||0)<r*3600000)return;D.lr=n;save();
+ var g=wGoal(),c=day().w;if(c>=g)return;var m='وقت نوشیدن آب است. تا حالا '+fa(c)+' لیوان نوشیده‌اید.';toast(m);
+ try{if(window.Notification&&Notification.permission==='granted')new Notification('قدم‌یار',{body:m})}catch(e){}},60000);
+
+function norm(t){return String(t).replace(/[۰-۹]/g,function(c){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(c)}).replace(/[٠-٩]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'.indexOf(c)}).replace(/[^\d]/g,'')}
+$('hlth').onclick=async function(){var def=day().s;
+ try{var c=parseInt(norm(await navigator.clipboard.readText()),10);if(c>0&&c<100000)def=c}catch(e){}
+ var v=prompt('مجموع قدم‌های امروز طبق Health را وارد کنید:',def);if(v===null)return;v=parseInt(norm(v),10);
+ if(isNaN(v)||v>100000)return toast('عدد معتبر وارد کنید.');day().s=v;save();render();toast('قدم‌های امروز ثبت شد.')};
+
+var tabs=document.querySelectorAll('.tabs button');
+tabs.forEach(function(b){b.onclick=function(){tabs.forEach(function(x){x.classList.toggle('on',x===b)});
+ document.querySelectorAll('.pg').forEach(function(s,i){s.classList.toggle('on',i==b.dataset.p)});window.scrollTo(0,0)}});
+render();
+})();
+
+function offl(){var e=document.getElementById('offl');if(!e)return;var n=navigator;
+ e.textContent=location.protocol==='file:'?'فایل محلی؛ بدون اینترنت باز می‌شود، اما سنسور فقط روی آدرس https کار می‌کند.':!('serviceWorker' in n)?'این مرورگر ذخیرهٔ آفلاین را پشتیبانی نمی‌کند.':n.serviceWorker.controller?'آماده برای استفاده بدون اینترنت ✓':'هنوز آماده نیست. با اینترنت صفحه را کامل باز کنید، برنامه را ببندید و دوباره باز کنید.'}
+if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').then(offl).catch(function(){offl()});navigator.serviceWorker.addEventListener('controllerchange',offl)})}
+offl();
+</script>
+</body>
+</html>
